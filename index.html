@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple Calculator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    <header class="app-header">
+      <div class="logo">
+        <span class="logo-text">Calculator</span>
+      </div>
+      <button id="history-toggle-btn" class="header-btn" title="View History">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/>
+          <polyline points="12 6 12 12 16 14"/>
+        </svg>
+      </button>
+    </header>
+
+    <main class="calculator-wrapper">
+      <!-- Calculator Body -->
+      <div class="calculator">
+        <!-- Display Screen -->
+        <div class="display-screen">
+          <div class="formula-display" id="formula-display"></div>
+          <div class="input-display" id="input-display">0</div>
+        </div>
+
+        <!-- Button Grid -->
+        <div class="button-grid">
+          <!-- Row 1 -->
+          <button class="btn btn-action" data-action="clear" id="btn-clear">AC</button>
+          <button class="btn btn-action" data-action="backspace" id="btn-backspace">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0 -2-2z"/>
+              <line x1="18" y1="9" x2="12" y2="15"/>
+              <line x1="12" y1="9" x2="18" y2="15"/>
+            </svg>
+          </button>
+          <button class="btn btn-action" data-action="percent" id="btn-percent">%</button>
+          <button class="btn btn-operator" data-operator="/" id="btn-divide">÷</button>
+
+          <!-- Row 2 -->
+          <button class="btn btn-number" data-value="7">7</button>
+          <button class="btn btn-number" data-value="8">8</button>
+          <button class="btn btn-number" data-value="9">9</button>
+          <button class="btn btn-operator" data-operator="*" id="btn-multiply">×</button>
+
+          <!-- Row 3 -->
+          <button class="btn btn-number" data-value="4">4</button>
+          <button class="btn btn-number" data-value="5">5</button>
+          <button class="btn btn-number" data-value="6">6</button>
+          <button class="btn btn-operator" data-operator="-" id="btn-subtract">−</button>
+
+          <!-- Row 4 -->
+          <button class="btn btn-number" data-value="1">1</button>
+          <button class="btn btn-number" data-value="2">2</button>
+          <button class="btn btn-number" data-value="3">3</button>
+          <button class="btn btn-operator" data-operator="+" id="btn-add">+</button>
+
+          <!-- Row 5 -->
+          <button class="btn btn-action" data-action="toggle-sign" id="btn-sign">±</button>
+          <button class="btn btn-number" data-value="0">0</button>
+          <button class="btn btn-number" data-value=".">.</button>
+          <button class="btn btn-equals" data-action="calculate" id="btn-equals">=</button>
+        </div>
+      </div>
+
+      <!-- Slide-out History Panel -->
+      <div class="history-panel" id="history-panel">
+        <div class="history-header">
+          <h3>History</h3>
+          <button id="clear-history-btn" class="clear-history-btn" title="Clear History">
+            Clear
+          </button>
+        </div>
+        <div class="history-list" id="history-list">
+          <div class="history-empty">No history yet</div>
+        </div>
+      </div>
+    </main>
+    
+    <footer class="app-footer">
+      <p>Keyboard support active. <kbd>Esc</kbd> clears all.</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
